@@ -24,6 +24,14 @@ handles catalog and distribution; the application handles execution. Do not
 import runtime implementation into this repo, and do not assume the runtime's
 source is available when reasoning about a skill.
 
+**Which repository, exactly, is not reconciled.** The manifests (`homepage`,
+`repository`) and this file name `canstralian/rif-runtime`.
+`docs/PROMPT-IR-CONFORMANCE.md` §4 says RUNTIME conformance "belongs in
+`canstralian/mandare`", and the maintainer confirmed that line is correct. Do
+not "fix" either one to match the other, and do not edit the manifest URLs
+without being asked; both are the maintainer's to settle. When you must name the
+runtime's repository in new text, say "the runtime repository".
+
 The Python code is three stdlib-only scripts in `scripts/`, none marked
 executable — run them as `python3 scripts/<name>.py`:
 
