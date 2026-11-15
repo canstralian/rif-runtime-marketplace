@@ -39,7 +39,7 @@ These five rules change what you do. The rest of this file is reference.
 
 | Rule | Why |
 |---|---|
-| Never deduplicate the ten identical `SKILL.md` bodies | Divergence is the planned direction — [Ten of the twelve skills are intentionally un-specialized](#ten-of-the-twelve-skills-are-intentionally-un-specialized) |
+| Never deduplicate the ten shared `SKILL.md` blocks | Divergence is the planned direction — [Ten of the twelve skills are intentionally un-specialized](#ten-of-the-twelve-skills-are-intentionally-un-specialized) |
 | Never give a skill a runtime responsibility | Contract §11 — [The Skill Contract](#the-skill-contract) |
 | Never report a check as passing unless it ran | Contract §5 evidence discipline |
 | Move both plugin-version fields together | `validate.py` enforces it — [Versioning](#versioning) |
@@ -129,17 +129,27 @@ reference template in `docs/SKILL-CONTRACT.md`, with `## Purpose`,
 `## Scope boundary`, `## Inputs`, `## Preconditions`, and the rest. They are the
 model for what the other ten should become.
 
-The other ten skill files are byte-identical from the `## Operating principles`
-heading onward. They differ only in:
+The other ten skill files share one block, byte-identical from
+`## Operating principles` through the end of `## Output discipline`
+(`## Workflow` and `## RIF Runtime mental model` sit between). They differ in:
 
 - YAML frontmatter (`name`, `description`),
 - the `# Title` heading,
-- the "You are operating as the `<name>` capability" line.
+- the "You are operating as the `<name>` capability" line,
+- the sections added around that block since plugin `1.2.0`, which are
+  capability-specific: `## Purpose`, `## Scope boundary`, the capability's own
+  hard blocks, `## Validation`, `## Concurrency`, `## RIF integration`, and any
+  extra failure-mode rows. `## Authority and trust` and the first six hard
+  blocks are the profile's required wording and are identical on purpose.
+
+They still lack `## Inputs`, `## Preconditions`, `## Decision criteria`, and a
+capability-specific procedure.
 
 This is a documented state, not an oversight. `docs/SKILL-MAPPING.md` records it
 under **"Immediate specialization requirements"** and specifies, per skill, the
 capability-specific criteria that should replace the shared generic workflow.
-The two specialized skills show that this work has started.
+The two specialized skills show that this work has started. The block
+described above is the part to replace; the sections added around it are not.
 
 - **Do not** factor the shared body into an include or a common file. The
   intended direction is divergence, not deduplication.
@@ -181,11 +191,13 @@ canonical shape for a specialized skill. Use it verbatim as the section skeleton
 of the contract: authority tiers, six hard blocks, and a defense for each of
 injection vectors A to I. `TEMPLATE.md` is the contract skeleton plus the two
 sections that profile adds (`## Authority and trust`, `## Hard blocks`).
-`ASSESSMENT.md` scores the twelve skills strictly and, as of its stated commit,
-finds all of them `SECURITY_FAIL`. Three things to remember:
+`ASSESSMENT.md` scores the twelve skills strictly. All twelve have adopted the
+profile (plugin `1.2.0`). On the assessment's reading no hard trigger fires,
+but all still fail the security gate, narrowly and on runtime-owned criteria.
+Three things to remember:
 
-- No skill has adopted the profile. Adopting it edits a skill, which is a
-  material change (§14) and bumps both plugin-version fields.
+- Editing a skill is a material change (§14) and bumps both plugin-version
+  fields. New or changed skill text must keep the profile's sections.
 - Its verdict words (`GREENLIGHT`, `CONDITIONAL`, `SECURITY_FAIL`) grade a
   skill's *specification*. The §7 outcomes grade a skill's *subject*. Never
   put the first set in a skill's output statuses.
@@ -228,11 +240,17 @@ which of them live in frontmatter, which lives in the body, which is deferred,
 and which two `validate.py` actually checks. It used to read as though all four
 belonged in frontmatter; it no longer does.
 
-The ten un-specialized skills do **not** carry a `## Scope boundary` section —
-their shared body runs `## Operating principles`, `## Workflow`, `## RIF Runtime
-mental model`, `## Output discipline`, and nothing else. That is part of the
-un-specialized state described above, not a pattern to copy. `prompt-audit` and
-`prompt-compiler` do carry it, and are the pattern to follow.
+Every skill carries `## Scope boundary`, `## Authority and trust`, and
+`## Hard blocks`. The ten un-specialized skills still run a shared generic block
+(`## Operating principles`, `## Workflow`, `## RIF Runtime mental model`,
+`## Output discipline`) in place of `## Inputs`, `## Preconditions`, and
+`## Decision criteria`. That is the un-specialized state described above, not a
+pattern to copy. `prompt-audit` and `prompt-compiler` carry the full set and are
+the pattern to follow.
+
+`prompt-compiler` reports `complete` / `failed` / `insufficient inputs`, not the
+§7 outcomes, because its product is an artifact (`PROFILE.md` §7). Do not
+"fix" that.
 
 **Directory naming.** Lowercase kebab-case. The directory name, frontmatter
 `name`, and the invocation `/rif-runtime:<name>` are always the same string.
@@ -386,7 +404,7 @@ version desync prints `Marketplace structure: OK (12 skills)` and exits 0, while
 
 ## Versioning
 
-The plugin sits at `1.1.0` and the marketplace at `1.0.0`. They are **two
+The plugin sits at `1.2.0` and the marketplace at `1.0.0`. They are **two
 distinct version identities** spread over three fields, not three copies of one
 number — and the current values show it.
 
@@ -407,7 +425,7 @@ so a desync breaks CI rather than shipping silently.
 
 Bump it when the catalog itself changes: a plugin added or removed, marketplace
 metadata reworked. Adding a skill to an existing plugin does not by itself
-require a marketplace bump — which is why the plugin has moved to `1.1.0` while
+require a marketplace bump — which is why the plugin has moved to `1.2.0` while
 the marketplace stays at `1.0.0`. Nothing validates this field.
 
 Owner and repo metadata are likewise duplicated across both manifests

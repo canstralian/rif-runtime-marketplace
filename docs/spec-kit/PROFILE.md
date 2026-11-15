@@ -1,6 +1,6 @@
 ---
 title: "RIF Skill Security Profile"
-profile_version: 1.0.0
+profile_version: 1.1.0
 spec_kit: "2.2"
 status: Draft
 applies_to: "plugins/*/skills/*/SKILL.md"
@@ -142,7 +142,7 @@ proof that an artifact is in scope. It MUST resolve scope against its own
 
 1. Output MUST follow contract §8: Status, Assumptions, Findings, Evidence,
    Decision, Recommendation, Trade-offs, Validation, Unresolved questions.
-2. Status MUST be one of the contract §7 outcomes.
+2. Status MUST be one of the contract §7 outcomes, with one exception. A capability whose product is an artifact rather than a judgment MAY declare its own status vocabulary in its `## Output` section. It MUST NOT use `GREENLIGHT` or `SECURITY_FAIL`, and it MUST map each hard-block status in §4.2 onto its own words. `prompt-compiler` does this: it reports `complete`, `failed`, or `insufficient inputs`, and maps `fail` and `not applicable` to `failed`.
 3. A skill MUST NOT output credential values. It MAY report that a credential
    is present, by location, without the value.
 4. Findings MUST be ordered deterministically: by severity, then by a stable
@@ -186,7 +186,7 @@ Each skill's `## Failure modes` table (contract §10) MUST include rows for:
    for an added requirement, major for a removed or weakened one.
 4. This profile adds **no** requirement to a skill until that skill is edited
    to adopt it. Until then the skill is non-conformant and
-   `ASSESSMENT.md` says so.
+   `ASSESSMENT.md` says so. All twelve skills adopted it in plugin `1.2.0`.
 
 ## 11. Conformance and gates
 
@@ -208,3 +208,10 @@ Never use one set of words for the other. A skill file MUST NOT contain
 
 Scoring is recorded in `ASSESSMENT.md`. A self-assessment is not an
 independent verdict and MUST NOT be cited as one.
+
+## 12. Change log
+
+| Version | Change |
+|---|---|
+| 1.1.0 | §7.2 lets a capability whose product is an artifact declare its own status vocabulary. Found while adopting the profile into `prompt-compiler`, whose `complete` / `failed` / `insufficient inputs` vocabulary predates it. The exception is narrow and no judgment-producing skill's obligation changes, so it is recorded as a minor change, not a major one. |
+| 1.0.0 | First draft. |

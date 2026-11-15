@@ -12,7 +12,7 @@
       "name": "rif-runtime",
       "displayName": "RIF Runtime",
       "description": "A governed Claude Code plugin for engineering, reviewing, operating, and evolving the RIF Runtime, including the PromptIR prompt-compilation layer.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "source": "./plugins/rif-runtime",
       "category": "development",
       "tags": [

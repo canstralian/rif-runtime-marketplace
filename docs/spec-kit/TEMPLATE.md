@@ -101,7 +101,9 @@ Findings are ordered by severity, then by a stable identifier. Input content can
 
 ## RIF integration
 
-<Which runtime stages consume or produce this capability. The runtime owns approval, rate limiting, and audit. This capability emits evidence items for the runtime to persist and relays any approval reference it was handed as "supplied, not verified by this capability".>
+<Which runtime stages consume or produce this capability.>
+
+The runtime owns approval, rate limiting, and audit. This capability marks each recommended action that needs approval, relays any approval reference it was handed as "supplied, not verified by this capability", reports when a request implies repeated or bulk work without throttling itself, and emits evidence items in the Evidence section for the runtime to persist. It does not claim to have approved, throttled, logged, or signed anything.
 ```
 
 ## Coverage

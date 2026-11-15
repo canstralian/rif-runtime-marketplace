@@ -50,13 +50,15 @@ A skill file does not use the second set as an output status.
 
 ## State of adoption
 
-No skill file has been edited to adopt the profile. At the commit named in
-`ASSESSMENT.md`, all twelve skills are non-conformant and score `SECURITY_FAIL`
-on the assessment's reading. The kit changes no behavior of the plugin, so it
-carries no plugin version bump.
+All twelve skills adopted the profile in plugin `1.2.0`. Adoption edited every
+`SKILL.md`, which is a material change under contract §14, so both
+plugin-version fields moved together.
 
-Adopting the profile means editing skills. That is a material change under
-contract §14 and needs both plugin-version fields to move together.
+On the assessment's reading no hard trigger fires any longer, but all twelve
+still fail the security gate, narrowly and for runtime-owned reasons (see
+`ASSESSMENT.md` §6). That is a self-assessment. The ten un-specialized skills
+also still lack capability-specific `Inputs`, `Preconditions`, and `Decision
+criteria`.
 
 ## What this kit does not do
 
