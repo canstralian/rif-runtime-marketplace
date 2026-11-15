@@ -109,7 +109,7 @@ Machine-readable schemas live in [`schemas/`](schemas), conformant examples in
 
 ## Versioning
 
-The marketplace uses `1.0.0`; the `rif-runtime` plugin uses `1.2.0`.
+The marketplace uses `1.0.1`; the `rif-runtime` plugin uses `1.2.0`.
 
 Bump the plugin version whenever its distributable behavior changes. `scripts/validate.py`
 enforces that `plugin.json` and the marketplace entry agree.

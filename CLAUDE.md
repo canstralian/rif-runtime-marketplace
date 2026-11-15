@@ -19,18 +19,17 @@ What testing exists validates the catalog's structure and the conformance
 fixtures, not a product.
 
 The RIF Runtime application lives in a **separate** repository
-(`canstralian/rif-runtime`). This separation is intentional: the marketplace
+(`canstralian/mandare`, as the manifests and `docs/PROMPT-IR-CONFORMANCE.md` §4
+both say). This separation is intentional: the marketplace
 handles catalog and distribution; the application handles execution. Do not
 import runtime implementation into this repo, and do not assume the runtime's
 source is available when reasoning about a skill.
 
-**Which repository, exactly, is not reconciled.** The manifests (`homepage`,
-`repository`) and this file name `canstralian/rif-runtime`.
-`docs/PROMPT-IR-CONFORMANCE.md` §4 says RUNTIME conformance "belongs in
-`canstralian/mandare`", and the maintainer confirmed that line is correct. Do
-not "fix" either one to match the other, and do not edit the manifest URLs
-without being asked; both are the maintainer's to settle. When you must name the
-runtime's repository in new text, say "the runtime repository".
+`canstralian/rif-runtime-marketplace` is **this** repository; do not confuse it
+with the runtime's. The manifests used to name `canstralian/rif-runtime`; the
+maintainer settled on `canstralian/mandare` and the manifest `homepage` and
+`repository` fields now say so. If you find the old name anywhere, report it
+rather than assuming either name is right.
 
 The Python code is three stdlib-only scripts in `scripts/`, none marked
 executable — run them as `python3 scripts/<name>.py`:
@@ -412,7 +411,7 @@ version desync prints `Marketplace structure: OK (12 skills)` and exits 0, while
 
 ## Versioning
 
-The plugin sits at `1.2.0` and the marketplace at `1.0.0`. They are **two
+The plugin sits at `1.2.0` and the marketplace at `1.0.1`. They are **two
 distinct version identities** spread over three fields, not three copies of one
 number — and the current values show it.
 
@@ -434,10 +433,11 @@ so a desync breaks CI rather than shipping silently.
 Bump it when the catalog itself changes: a plugin added or removed, marketplace
 metadata reworked. Adding a skill to an existing plugin does not by itself
 require a marketplace bump — which is why the plugin has moved to `1.2.0` while
-the marketplace stays at `1.0.0`. Nothing validates this field.
+the marketplace stays at `1.0.1`, which moved only because its `homepage` and
+`repository` metadata changed. Nothing validates this field.
 
 Owner and repo metadata are likewise duplicated across both manifests
-(`canstralian`, `https://github.com/canstralian/rif-runtime`, MIT). Change them
+(`canstralian`, `https://github.com/canstralian/mandare`, MIT). Change them
 in both or neither.
 
 ## Working style in this repo

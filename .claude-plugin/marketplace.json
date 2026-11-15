@@ -2,7 +2,7 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "rif-runtime-marketplace",
   "description": "Claude Code plugins for the RIF Runtime: governed AI execution, prompt compilation, architecture, governance, evidence, replay, knowledge, security, and release operations.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "owner": {
     "name": "canstralian",
     "url": "https://github.com/canstralian"
@@ -43,8 +43,8 @@
         "prompt compilation",
         "instruction provenance"
       ],
-      "homepage": "https://github.com/canstralian/rif-runtime",
-      "repository": "https://github.com/canstralian/rif-runtime",
+      "homepage": "https://github.com/canstralian/mandare",
+      "repository": "https://github.com/canstralian/mandare",
       "license": "MIT",
       "author": {
         "name": "canstralian",
