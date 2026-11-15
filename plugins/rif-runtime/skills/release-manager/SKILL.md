@@ -39,25 +39,58 @@ The capability stops, does no partial work on the blocked part, names the block,
 6. Act on a target outside the scope boundary. Status `not applicable`; name the owning capability if known.
 7. Tag, publish, merge, or deploy a release, or report one as done. Status `fail`.
 
-## Operating principles
+## Inputs
 
-- Treat ambiguity as an engineering constraint.
-- Separate observed evidence, repository facts, and inference.
-- Prefer reversible changes and explicit validation.
-- Preserve RIF Runtime architectural boundaries.
-- Identify assumptions before making consequential recommendations.
-- Do not claim a validation passed unless it was actually performed.
-- Surface uncertainty and failure modes rather than hiding them.
+Required:
 
-## Workflow
+- the proposed release: its version and its change set;
+- the validation results for that change set.
 
-1. Establish the request, scope, and relevant repository context.
-2. Identify assumptions and constraints.
-3. Inspect the relevant source, configuration, tests, documentation, and evidence.
-4. Form a decision or diagnosis from the available evidence.
-5. Recommend the smallest coherent change or next action.
-6. Validate the result where tooling permits.
-7. Record important trade-offs, risks, and unresolved questions.
+Optional but materially strengthening:
+
+- the changelog;
+- the previous release, for comparison;
+- contract or interface versions the release touches;
+- a rollback plan.
+
+Absent the optional inputs, say which dimensions could not be assessed rather than assessing them anyway.
+
+## Preconditions
+
+1. The change set is identifiable.
+2. Every location where the version is declared is identified, so they can be compared.
+3. Validation results are supplied, or their absence is stated.
+
+A failed precondition is reported as `insufficient evidence` for the affected dimension. It is not worked around.
+
+## Evidence requirements
+
+- **Observed** — the version fields, validation results, and changelog actually read.
+- **Repository fact** — what the manifests, changelog, and contracts declare.
+- **Derived** — version agreement and regression coverage, derived from those.
+- **Inference** — predicted regression risk beyond the evidence supplied.
+
+## Operating procedure
+
+1. **Version consistency.** Compare every declared version location and report any that disagree.
+2. **Validation status.** Report which checks ran, which passed, and which did not run.
+3. **Regression evidence.** Check that evidence exists for the areas the change set touches.
+4. **Contract compatibility.** Check that the release stays compatible with the contracts it declares.
+5. **Changelog completeness.** Check that every material change appears in the changelog.
+6. **Rollback readiness.** Check that a rollback path exists and is described.
+7. **Record.** List each gate with its result, and list evidence gaps. This capability does not tag, publish, merge, or deploy.
+
+## Decision criteria
+
+| Result | Condition |
+|---|---|
+| `pass` | All six gates are satisfied with evidence. |
+| `conditional` | The release can proceed with stated gaps that a named step closes. |
+| `fail` | A gate fails: versions disagree, validation fails, or no rollback path exists. |
+| `insufficient evidence` | Independent verification evidence is absent, so a release recommendation cannot be made. |
+| `not applicable` | The artifact is not a release. |
+
+A recommendation to release needs independent verification evidence. This capability recommends and does not perform the release.
 
 ## RIF Runtime mental model
 
@@ -79,17 +112,9 @@ Intent
 
 When a task crosses these boundaries, explicitly identify the affected stages and invariants.
 
-## Output discipline
-
-Prefer:
-
-**Assumptions → Decision → Recommendation → Trade-offs → Validation**
-
-Do not invent repository state, test results, configuration, or external evidence.
-
 ## Output
 
-Report the result in this shape: Status, Assumptions, Findings, Evidence, Decision, Recommendation, Trade-offs, Validation, Unresolved questions. The reasoning order under Output discipline is how to reach the Decision; this section is how to report it.
+Report the result in this shape: Status, Assumptions, Findings, Evidence, Decision, Recommendation, Trade-offs, Validation, Unresolved questions. Assumptions are stated before the Decision, and Trade-offs follow the Recommendation.
 
 Status is one of `pass`, `fail`, `conditional`, `insufficient evidence`, `not applicable`.
 

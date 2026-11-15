@@ -2,9 +2,7 @@
 
 This is the contract reference template (`docs/SKILL-CONTRACT.md`, "Reference
 template") with the sections `PROFILE.md` requires added. It is a starting
-point for a **new** skill or for the specialization of one of the ten
-un-specialized skills (`docs/SKILL-MAPPING.md`, "Immediate specialization
-requirements").
+point for a **new** skill. All twelve existing skills already follow it.
 
 Two sections are new: `## Authority and trust` and `## Hard blocks`, inserted
 after `## Scope boundary`. Every other section keeps the contract's name and

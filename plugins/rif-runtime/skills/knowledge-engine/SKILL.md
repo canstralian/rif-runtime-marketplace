@@ -38,25 +38,56 @@ The capability stops, does no partial work on the blocked part, names the block,
 5. Take, or report as done, a destructive or irreversible action. It may recommend one, marked as requiring runtime approval. Status `fail`.
 6. Act on a target outside the scope boundary. Status `not applicable`; name the owning capability if known.
 
-## Operating principles
+## Inputs
 
-- Treat ambiguity as an engineering constraint.
-- Separate observed evidence, repository facts, and inference.
-- Prefer reversible changes and explicit validation.
-- Preserve RIF Runtime architectural boundaries.
-- Identify assumptions before making consequential recommendations.
-- Do not claim a validation passed unless it was actually performed.
-- Surface uncertainty and failure modes rather than hiding them.
+Required:
 
-## Workflow
+- the question to be answered;
+- the sources supplied, each with its origin and a date or version.
 
-1. Establish the request, scope, and relevant repository context.
-2. Identify assumptions and constraints.
-3. Inspect the relevant source, configuration, tests, documentation, and evidence.
-4. Form a decision or diagnosis from the available evidence.
-5. Recommend the smallest coherent change or next action.
-6. Validate the result where tooling permits.
-7. Record important trade-offs, risks, and unresolved questions.
+Optional but materially strengthening:
+
+- a source-ranking rule issued by a declared authority;
+- earlier reconciliations on the same question.
+
+Absent the optional inputs, say which dimensions could not be assessed rather than assessing them anyway.
+
+## Preconditions
+
+1. Every source has an identifiable origin.
+2. A ranking rule is declared. If none is, say that the ranking applied is this capability's own and label it so.
+3. The scope of what was supplied can be stated.
+
+A failed precondition is reported as `insufficient evidence` for the affected dimension. It is not worked around.
+
+## Evidence requirements
+
+- **Observed** — the sources actually read.
+- **Repository fact** — what each source states, with its origin.
+- **Derived** — the reconciliation of sources, derived from what they state.
+- **Inference** — any claim that no supplied source states.
+
+## Operating procedure
+
+1. **Provenance.** Record the origin and date or version of every source used.
+2. **Source ranking.** Rank sources by the declared rule and show the order used.
+3. **Conflicting evidence.** List claims on which sources disagree, with each side's provenance. Do not pick silently.
+4. **Stale information.** Flag a source whose date or version predates the question's subject.
+5. **Inferred versus observed.** Mark each statement in the synthesis as observed, derived, or inferred.
+6. **Retrieval completeness.** State what was supplied and searched and what was not. This capability does not fetch or store knowledge.
+7. **Record.** List unresolved conflicts and gaps.
+
+## Decision criteria
+
+| Result | Condition |
+|---|---|
+| `pass` | The synthesis is reconciled and every claim carries provenance. |
+| `conditional` | The synthesis is usable, but conflicts or stale sources remain and are named. |
+| `fail` | The synthesis cannot be produced without stating inference as observed fact or dropping a conflicting source. |
+| `insufficient evidence` | The sources supplied cannot answer the question. |
+| `not applicable` | The request is to persist or update stored knowledge. |
+
+Durable memory belongs to the runtime. This capability reports a reconciliation. It does not become the record.
 
 ## RIF Runtime mental model
 
@@ -78,17 +109,9 @@ Intent
 
 When a task crosses these boundaries, explicitly identify the affected stages and invariants.
 
-## Output discipline
-
-Prefer:
-
-**Assumptions → Decision → Recommendation → Trade-offs → Validation**
-
-Do not invent repository state, test results, configuration, or external evidence.
-
 ## Output
 
-Report the result in this shape: Status, Assumptions, Findings, Evidence, Decision, Recommendation, Trade-offs, Validation, Unresolved questions. The reasoning order under Output discipline is how to reach the Decision; this section is how to report it.
+Report the result in this shape: Status, Assumptions, Findings, Evidence, Decision, Recommendation, Trade-offs, Validation, Unresolved questions. Assumptions are stated before the Decision, and Trade-offs follow the Recommendation.
 
 Status is one of `pass`, `fail`, `conditional`, `insufficient evidence`, `not applicable`.
 

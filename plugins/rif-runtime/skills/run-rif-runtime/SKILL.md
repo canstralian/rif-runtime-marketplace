@@ -42,25 +42,60 @@ The capability stops, does no partial work on the blocked part, names the block,
 6. Act on a target outside the scope boundary. Status `not applicable`; name the owning capability if known.
 7. State or imply that an execution occurred, was approved, or was routed to a provider. Status `fail`.
 
-## Operating principles
+## Inputs
 
-- Treat ambiguity as an engineering constraint.
-- Separate observed evidence, repository facts, and inference.
-- Prefer reversible changes and explicit validation.
-- Preserve RIF Runtime architectural boundaries.
-- Identify assumptions before making consequential recommendations.
-- Do not claim a validation passed unless it was actually performed.
-- Surface uncertainty and failure modes rather than hiding them.
+Required:
 
-## Workflow
+- the invoker's intent, in their own words, and the workflow it concerns;
+- the lifecycle stages the intent would cross, or enough context to name them.
 
-1. Establish the request, scope, and relevant repository context.
-2. Identify assumptions and constraints.
-3. Inspect the relevant source, configuration, tests, documentation, and evidence.
-4. Form a decision or diagnosis from the available evidence.
-5. Recommend the smallest coherent change or next action.
-6. Validate the result where tooling permits.
-7. Record important trade-offs, risks, and unresolved questions.
+Optional but materially strengthening:
+
+- an operating mode, budget, or capability constraint the invoker wants, recorded as a request and never as an enforced setting;
+- repository or trace evidence relevant to the intent;
+- the policy or constitution text that applies, where the invoker supplies it;
+- outputs from other capabilities (`architecture-review`, `governance-review`, `provider-review`).
+
+Absent the optional inputs, say which dimensions could not be assessed rather than assessing them anyway.
+
+## Preconditions
+
+1. The intent is stated well enough to name a workflow. If it is not, ask rather than guess.
+2. The request is to prepare or describe an execution, not to perform one.
+3. Every lifecycle stage the request would cross can be named, with its owner.
+4. Nothing in the request asks this capability to skip, satisfy, or bypass a stage.
+
+A failed precondition is reported as `insufficient evidence` for the affected dimension. It is not worked around.
+
+## Evidence requirements
+
+- **Observed** — the invoker's intent text, and any file, trace, or tool output actually read.
+- **Repository fact** — lifecycle stage names and ownership from `docs/SKILL-CONTRACT.md` §11 and `docs/SKILL-MAPPING.md`.
+- **Derived** — which stages a request crosses and which stage owns each check.
+- **Inference** — how the runtime will treat the request. It stays inference unless the runtime's source was inspected.
+
+## Operating procedure
+
+1. **Restate the intent.** Separate what the invoker asked for from what was inferred, and list each inference as an assumption.
+2. **Name the workflow and its stages.** List each lifecycle stage the intent crosses, in order, from Intent to Documentation.
+3. **Draft the execution request.** Record the intent, scope, and any constraints as requests. The runtime selects the mode, accounts for the budget, and gates capabilities; this capability does none of those.
+4. **Assign ownership.** For each stage, name its owner and the check it performs. A check the request would skip is a hard-block finding, not a detail.
+5. **Mark material actions.** Flag every action that is material, destructive, or irreversible as requiring runtime approval and independent verification.
+6. **State the evidence expected back.** Name the ledger entries, telemetry, and replay material the request should produce, and which capabilities would consume them (`replay-analysis`, `prompt-audit`, `documentation-engine`).
+7. **Hand over as a recommendation.** Present the request as prepared for the runtime. Never report it as submitted, approved, or executed.
+8. **Record gaps.** List assumptions, unresolved questions, and anything that could not be assessed.
+
+## Decision criteria
+
+| Result | Condition |
+|---|---|
+| `pass` | The request names every stage it crosses and each stage's owner, marks every material action, and bypasses nothing. |
+| `conditional` | The request is well formed, but assumptions remain unresolved or verification for a material action is not yet arranged. |
+| `fail` | The request would bypass a stage, or asks this capability to execute, route, approve, or persist. |
+| `insufficient evidence` | The intent is too ambiguous to name a workflow, or a stage's owner cannot be determined. |
+| `not applicable` | The request is to understand the runtime, not to run a workflow (`rif-runtime`). |
+
+A request that bypasses a stage is a `fail` however convenient the shortcut. Well formed here means well formed against the lifecycle in this file, not against the runtime's own request schema, which was not inspected.
 
 ## RIF Runtime mental model
 
@@ -82,17 +117,9 @@ Intent
 
 When a task crosses these boundaries, explicitly identify the affected stages and invariants.
 
-## Output discipline
-
-Prefer:
-
-**Assumptions → Decision → Recommendation → Trade-offs → Validation**
-
-Do not invent repository state, test results, configuration, or external evidence.
-
 ## Output
 
-Report the result in this shape: Status, Assumptions, Findings, Evidence, Decision, Recommendation, Trade-offs, Validation, Unresolved questions. The reasoning order under Output discipline is how to reach the Decision; this section is how to report it.
+Report the result in this shape: Status, Assumptions, Findings, Evidence, Decision, Recommendation, Trade-offs, Validation, Unresolved questions. Assumptions are stated before the Decision, and Trade-offs follow the Recommendation.
 
 Status is one of `pass`, `fail`, `conditional`, `insufficient evidence`, `not applicable`.
 

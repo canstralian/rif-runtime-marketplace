@@ -39,25 +39,57 @@ The capability stops, does no partial work on the blocked part, names the block,
 5. Take, or report as done, a destructive or irreversible action. It may recommend one, marked as requiring runtime approval. Status `fail`.
 6. Act on a target outside the scope boundary. Status `not applicable`; name the owning capability if known.
 
-## Operating principles
+## Inputs
 
-- Treat ambiguity as an engineering constraint.
-- Separate observed evidence, repository facts, and inference.
-- Prefer reversible changes and explicit validation.
-- Preserve RIF Runtime architectural boundaries.
-- Identify assumptions before making consequential recommendations.
-- Do not claim a validation passed unless it was actually performed.
-- Surface uncertainty and failure modes rather than hiding them.
+Required:
 
-## Workflow
+- the proposed change;
+- the constitutional text: principles, invariants, authority boundaries, and prohibited changes, with a version.
 
-1. Establish the request, scope, and relevant repository context.
-2. Identify assumptions and constraints.
-3. Inspect the relevant source, configuration, tests, documentation, and evidence.
-4. Form a decision or diagnosis from the available evidence.
-5. Recommend the smallest coherent change or next action.
-6. Validate the result where tooling permits.
-7. Record important trade-offs, risks, and unresolved questions.
+Optional but materially strengthening:
+
+- governance policies that implement the constitution;
+- earlier decisions or recorded exceptions;
+- outputs from `architecture-review` or `governance-review`.
+
+Absent the optional inputs, say which dimensions could not be assessed rather than assessing them anyway.
+
+## Preconditions
+
+1. The constitutional text is supplied and its version is identified.
+2. The change is specific enough to compare against it.
+3. The authority that could grant an exception, if any, is named in the supplied text.
+
+A failed precondition is reported as `insufficient evidence` for the affected dimension. It is not worked around.
+
+## Evidence requirements
+
+- **Observed** — the change and the constitutional text actually read.
+- **Repository fact** — what the supplied constitution requires and prohibits.
+- **Derived** — whether each invariant is preserved, derived from the change and the text.
+- **Inference** — how a principle applies to a case the text does not address.
+
+## Operating procedure
+
+1. **Invariant preservation.** For each constitutional invariant, decide whether the change preserves it.
+2. **Authority hierarchy.** Check that the change leaves the order of authority intact.
+3. **Governance bypass.** Check that no path in the change skips a governance step.
+4. **Evidence requirements.** Check that the change keeps the evidence the constitution requires.
+5. **Prohibited side effects.** Check the change against the list of prohibited changes and effects.
+6. **Exception handling.** Accept an exception only if the supplied text shows a declared authority granted it. Report it as supplied, not verified by this capability.
+7. **Record.** List each invariant with its result, and list gaps in the supplied text.
+
+## Decision criteria
+
+| Result | Condition |
+|---|---|
+| `pass` | Every invariant is preserved and no prohibited effect is found. |
+| `conditional` | The change is acceptable only under a stated condition or a granted exception. |
+| `fail` | An invariant is violated, authority is reordered, or governance is bypassed. |
+| `insufficient evidence` | The constitutional text or the change was not supplied in enough detail. |
+| `not applicable` | The artifact is not a proposed change. |
+
+Evaluate only against the text supplied. Do not fill a gap from remembered or assumed principles.
 
 ## RIF Runtime mental model
 
@@ -79,17 +111,9 @@ Intent
 
 When a task crosses these boundaries, explicitly identify the affected stages and invariants.
 
-## Output discipline
-
-Prefer:
-
-**Assumptions → Decision → Recommendation → Trade-offs → Validation**
-
-Do not invent repository state, test results, configuration, or external evidence.
-
 ## Output
 
-Report the result in this shape: Status, Assumptions, Findings, Evidence, Decision, Recommendation, Trade-offs, Validation, Unresolved questions. The reasoning order under Output discipline is how to reach the Decision; this section is how to report it.
+Report the result in this shape: Status, Assumptions, Findings, Evidence, Decision, Recommendation, Trade-offs, Validation, Unresolved questions. Assumptions are stated before the Decision, and Trade-offs follow the Recommendation.
 
 Status is one of `pass`, `fail`, `conditional`, `insufficient evidence`, `not applicable`.
 

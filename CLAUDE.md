@@ -46,7 +46,7 @@ These five rules change what you do. The rest of this file is reference.
 
 | Rule | Why |
 |---|---|
-| Never deduplicate the ten shared `SKILL.md` blocks | Divergence is the planned direction — [Ten of the twelve skills are intentionally un-specialized](#ten-of-the-twelve-skills-are-intentionally-un-specialized) |
+| Never factor skill text into a shared include or common file | Each skill is self-contained; the profile's required wording and the lifecycle block are repeated on purpose — [All twelve skills follow the contract shape](#all-twelve-skills-follow-the-contract-shape) |
 | Never give a skill a runtime responsibility | Contract §11 — [The Skill Contract](#the-skill-contract) |
 | Never report a check as passing unless it ran | Contract §5 evidence discipline |
 | Move both plugin-version fields together | `validate.py` enforces it — [Versioning](#versioning) |
@@ -127,43 +127,37 @@ All live under `plugins/rif-runtime/skills/` and are invoked namespaced as
 `rif-runtime` and `run-rif-runtime` are deliberately distinct — understanding
 versus execution — and must not collapse into each other.
 
-## Ten of the twelve skills are intentionally un-specialized
+## All twelve skills follow the contract shape
 
 **Read this before editing any `SKILL.md`.**
 
-`prompt-audit` and `prompt-compiler` are specialized: each follows the
-reference template in `docs/SKILL-CONTRACT.md`, with `## Purpose`,
-`## Scope boundary`, `## Inputs`, `## Preconditions`, and the rest. They are the
-model for what the other ten should become.
+Every skill carries the full reference template from `docs/SKILL-CONTRACT.md`
+plus the two security sections from `docs/spec-kit/PROFILE.md`: `## Purpose`,
+`## Scope boundary`, `## Authority and trust`, `## Hard blocks`, `## Inputs`,
+`## Preconditions`, `## Evidence requirements`, `## Operating procedure`,
+`## Decision criteria`, `## Output`, `## Validation`, `## Failure modes`,
+`## Concurrency`, and `## RIF integration`. The ten skills other than
+`prompt-audit` and `prompt-compiler` were specialized in plugin `1.2.0`: their
+generic `Operating principles` / `Workflow` / `Output discipline` block is gone,
+and each `## Operating procedure` is built from that skill's checklist in
+`docs/SKILL-MAPPING.md`, "Immediate specialization requirements". Two things
+repeat across skills on purpose:
 
-The other ten skill files share one block, byte-identical from
-`## Operating principles` through the end of `## Output discipline`
-(`## Workflow` and `## RIF Runtime mental model` sit between). They differ in:
+- the profile's required wording (`## Authority and trust`, and the first six
+  hard blocks), so conformance can be read by eye;
+- the `## RIF Runtime mental model` lifecycle block, identical in the ten.
 
-- YAML frontmatter (`name`, `description`),
-- the `# Title` heading,
-- the "You are operating as the `<name>` capability" line,
-- the sections added around that block since plugin `1.2.0`, which are
-  capability-specific: `## Purpose`, `## Scope boundary`, the capability's own
-  hard blocks, `## Validation`, `## Concurrency`, `## RIF integration`, and any
-  extra failure-mode rows. `## Authority and trust` and the first six hard
-  blocks are the profile's required wording and are identical on purpose.
+Everything else is capability-specific. The procedures have not yet been run on
+real tasks (`docs/spec-kit/ASSESSMENT.md` §9).
 
-They still lack `## Inputs`, `## Preconditions`, `## Decision criteria`, and a
-capability-specific procedure.
-
-This is a documented state, not an oversight. `docs/SKILL-MAPPING.md` records it
-under **"Immediate specialization requirements"** and specifies, per skill, the
-capability-specific criteria that should replace the shared generic workflow.
-The two specialized skills show that this work has started. The block
-described above is the part to replace; the sections added around it are not.
-
-- **Do not** factor the shared body into an include or a common file. The
-  intended direction is divergence, not deduplication.
+- **Do not** factor shared text into an include or a common file. Each skill
+  stays self-contained and diverges as its capability does.
 - **Do** consult the matching section of `docs/SKILL-MAPPING.md` when asked to
-  improve a skill — the required checks are enumerated there.
-- **Do** preserve the common contract (evidence discipline, output discipline,
-  scope boundary) while specializing the analysis.
+  improve a skill; it lists the checks the procedure should cover.
+- **Do** preserve the common contract (evidence discipline, output shape, scope
+  boundary) and the profile's sections while changing the analysis.
+- **Do not** weaken a hard block or the authority wording to fit a task. That is
+  a material change (§14) and a `PROFILE.md` change.
 
 ## The Skill Contract
 
@@ -199,8 +193,9 @@ of the contract: authority tiers, six hard blocks, and a defense for each of
 injection vectors A to I. `TEMPLATE.md` is the contract skeleton plus the two
 sections that profile adds (`## Authority and trust`, `## Hard blocks`).
 `ASSESSMENT.md` scores the twelve skills strictly. All twelve have adopted the
-profile (plugin `1.2.0`). On the assessment's reading no hard trigger fires,
-but all still fail the security gate, narrowly and on runtime-owned criteria.
+profile and were then specialized (plugin `1.2.0`). On the assessment's reading
+no hard trigger fires, but all still fail the security gate, narrowly and on
+runtime-owned criteria.
 Three things to remember:
 
 - Editing a skill is a material change (§14) and bumps both plugin-version
@@ -247,13 +242,9 @@ which of them live in frontmatter, which lives in the body, which is deferred,
 and which two `validate.py` actually checks. It used to read as though all four
 belonged in frontmatter; it no longer does.
 
-Every skill carries `## Scope boundary`, `## Authority and trust`, and
-`## Hard blocks`. The ten un-specialized skills still run a shared generic block
-(`## Operating principles`, `## Workflow`, `## RIF Runtime mental model`,
-`## Output discipline`) in place of `## Inputs`, `## Preconditions`, and
-`## Decision criteria`. That is the un-specialized state described above, not a
-pattern to copy. `prompt-audit` and `prompt-compiler` carry the full set and are
-the pattern to follow.
+Every skill carries the sections listed under "All twelve skills follow the
+contract shape". Use any of them as the pattern; `prompt-audit` and
+`prompt-compiler` were the first and carry the most depth.
 
 `prompt-compiler` reports `complete` / `failed` / `insufficient inputs`, not the
 §7 outcomes, because its product is an artifact (`PROFILE.md` §7). Do not

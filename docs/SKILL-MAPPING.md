@@ -21,7 +21,7 @@ This document maps the current marketplace skills to the RIF Skill Contract and 
 
 The current skills share a common generic workflow. The next implementation pass should replace that duplication with capability-specific criteria while retaining the common contract.
 
-Since plugin `1.2.0` every skill also carries the security sections from [`spec-kit/PROFILE.md`](spec-kit/PROFILE.md) (`Authority and trust`, `Hard blocks`), and the ten un-specialized skills carry a `Purpose`, `Scope boundary`, and the output, failure-mode, and integration sections drawn from the table above. The capability-specific checks below, and `Inputs`, `Preconditions`, and `Decision criteria` for those ten, are still outstanding.
+Since plugin `1.2.0` every skill carries the security sections from [`spec-kit/PROFILE.md`](spec-kit/PROFILE.md) (`Authority and trust`, `Hard blocks`), and each of the ten skills below has an `Operating procedure` built from its checklist here. The checklists remain the source for what each procedure must cover. The procedures have not yet been run on real tasks.
 
 ### `architecture-review`
 

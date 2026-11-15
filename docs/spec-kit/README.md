@@ -52,13 +52,15 @@ A skill file does not use the second set as an output status.
 
 All twelve skills adopted the profile in plugin `1.2.0`. Adoption edited every
 `SKILL.md`, which is a material change under contract §14, so both
-plugin-version fields moved together.
+plugin-version fields moved together. The ten skills other than `prompt-audit`
+and `prompt-compiler` were also specialized in the same release: each now has
+`Inputs`, `Preconditions`, `Evidence requirements`, `Operating procedure`, and
+`Decision criteria`.
 
 On the assessment's reading no hard trigger fires any longer, but all twelve
 still fail the security gate, narrowly and for runtime-owned reasons (see
-`ASSESSMENT.md` §6). That is a self-assessment. The ten un-specialized skills
-also still lack capability-specific `Inputs`, `Preconditions`, and `Decision
-criteria`.
+`ASSESSMENT.md` §6). That is a self-assessment, and the new procedures have not
+been run on real tasks.
 
 ## What this kit does not do
 

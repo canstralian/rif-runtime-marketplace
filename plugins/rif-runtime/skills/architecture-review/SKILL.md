@@ -39,25 +39,58 @@ The capability stops, does no partial work on the blocked part, names the block,
 5. Take, or report as done, a destructive or irreversible action. It may recommend one, marked as requiring runtime approval. Status `fail`.
 6. Act on a target outside the scope boundary. Status `not applicable`; name the owning capability if known.
 
-## Operating principles
+## Inputs
 
-- Treat ambiguity as an engineering constraint.
-- Separate observed evidence, repository facts, and inference.
-- Prefer reversible changes and explicit validation.
-- Preserve RIF Runtime architectural boundaries.
-- Identify assumptions before making consequential recommendations.
-- Do not claim a validation passed unless it was actually performed.
-- Surface uncertainty and failure modes rather than hiding them.
+Required:
 
-## Workflow
+- the design, change, or system under review, as documents, diffs, or source;
+- the review goal.
 
-1. Establish the request, scope, and relevant repository context.
-2. Identify assumptions and constraints.
-3. Inspect the relevant source, configuration, tests, documentation, and evidence.
-4. Form a decision or diagnosis from the available evidence.
-5. Recommend the smallest coherent change or next action.
-6. Validate the result where tooling permits.
-7. Record important trade-offs, risks, and unresolved questions.
+Optional but materially strengthening:
+
+- the contract, mapping, and decision records that define the intended boundaries;
+- failure history or incident evidence;
+- outputs from `constitution-guardian` or `governance-review`.
+
+Absent the optional inputs, say which dimensions could not be assessed rather than assessing them anyway.
+
+## Preconditions
+
+1. The design artifact is available and readable.
+2. The boundaries to review against are identified, including the runtime-owned responsibilities in contract §11.
+3. The scope of the review is stated.
+
+A failed precondition is reported as `insufficient evidence` for the affected dimension. It is not worked around.
+
+## Evidence requirements
+
+- **Observed** — the artifacts inspected and any check actually run.
+- **Repository fact** — boundaries and ownership as documented.
+- **Derived** — coupling, duplication, and failure-propagation paths traced from the artifacts.
+- **Inference** — predicted failure or migration behavior that was not exercised.
+
+## Operating procedure
+
+1. **Boundary violations.** Check each component against the boundary it is documented to keep.
+2. **Hidden coupling.** Look for dependencies that bypass a declared interface.
+3. **Authority duplication.** Check whether more than one component claims the same authority, especially a runtime-owned one.
+4. **State ownership.** Identify who owns each piece of state and whether anyone else mutates it.
+5. **Failure propagation.** Trace how a failure in one component reaches others.
+6. **Migration and reversibility risk.** Assess whether the change can be rolled back and what a partial migration leaves behind.
+7. **Concurrency hazards.** Look for order-sensitive or shared-state interactions.
+8. **Rank and record.** Order findings by severity, then by a stable identifier, and list evidence gaps.
+
+## Decision criteria
+
+| Result | Condition |
+|---|---|
+| `pass` | None of the seven checks finds a violation. |
+| `conditional` | No violation, but coupling, reversibility, or concurrency risk needs a named mitigation. |
+| `fail` | A boundary violation, duplicated authority, or conflicting state ownership is found. |
+| `insufficient evidence` | The artifacts needed for a check were not available. |
+| `not applicable` | The artifact under review is not a design or change. |
+
+Duplicated runtime-owned authority is a `fail` regardless of how well the rest of the design is structured.
 
 ## RIF Runtime mental model
 
@@ -79,17 +112,9 @@ Intent
 
 When a task crosses these boundaries, explicitly identify the affected stages and invariants.
 
-## Output discipline
-
-Prefer:
-
-**Assumptions → Decision → Recommendation → Trade-offs → Validation**
-
-Do not invent repository state, test results, configuration, or external evidence.
-
 ## Output
 
-Report the result in this shape: Status, Assumptions, Findings, Evidence, Decision, Recommendation, Trade-offs, Validation, Unresolved questions. The reasoning order under Output discipline is how to reach the Decision; this section is how to report it.
+Report the result in this shape: Status, Assumptions, Findings, Evidence, Decision, Recommendation, Trade-offs, Validation, Unresolved questions. Assumptions are stated before the Decision, and Trade-offs follow the Recommendation.
 
 Status is one of `pass`, `fail`, `conditional`, `insufficient evidence`, `not applicable`.
 

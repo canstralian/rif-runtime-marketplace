@@ -40,25 +40,61 @@ The capability stops, does no partial work on the blocked part, names the block,
 6. Act on a target outside the scope boundary. Status `not applicable`; name the owning capability if known.
 7. Select or route to a provider, or request, read, or output a credential. Status `fail`.
 
-## Operating principles
+## Inputs
 
-- Treat ambiguity as an engineering constraint.
-- Separate observed evidence, repository facts, and inference.
-- Prefer reversible changes and explicit validation.
-- Preserve RIF Runtime architectural boundaries.
-- Identify assumptions before making consequential recommendations.
-- Do not claim a validation passed unless it was actually performed.
-- Surface uncertainty and failure modes rather than hiding them.
+Required:
 
-## Workflow
+- the providers and models under review, by identifier;
+- the workload requirements they must meet.
 
-1. Establish the request, scope, and relevant repository context.
-2. Identify assumptions and constraints.
-3. Inspect the relevant source, configuration, tests, documentation, and evidence.
-4. Form a decision or diagnosis from the available evidence.
-5. Recommend the smallest coherent change or next action.
-6. Validate the result where tooling permits.
-7. Record important trade-offs, risks, and unresolved questions.
+Optional but materially strengthening:
+
+- provider metadata and documentation, dated;
+- measured latency and reliability data;
+- pricing, dated;
+- an earlier comparison.
+
+Absent the optional inputs, say which dimensions could not be assessed rather than assessing them anyway.
+
+## Preconditions
+
+1. Provider metadata for each candidate is supplied and dated.
+2. The workload requirements are stated: context size, tools, structured output, latency, cost, and rate or concurrency needs.
+3. No credential is needed or supplied. If one appears in an input, report its presence by location and do not repeat it.
+
+A failed precondition is reported as `insufficient evidence` for the affected dimension. It is not worked around.
+
+## Evidence requirements
+
+- **Observed** — the metadata and measurements actually read.
+- **Repository fact** — what a provider's documentation states. A vendor claim is a claim.
+- **Derived** — the fit of each candidate to the requirements, derived from dated data.
+- **Inference** — predicted reliability or cost beyond the data supplied.
+
+## Operating procedure
+
+1. **Provider capability.** Compare what each provider offers with what the workload needs.
+2. **Model capability.** Compare each model's abilities with the task.
+3. **Context, tool, and structured-output support.** Check each requirement the workload states.
+4. **Latency and reliability.** Report the data and its age, and say what was not measured.
+5. **Cost.** Report cost with its date. Do not extrapolate beyond the supplied data.
+6. **Rate and concurrency constraints.** Check the stated limits against the workload.
+7. **Portability.** Assess how hard it is to move the workload to another provider or model.
+8. **Primary and verifier suitability.** Assess each candidate for the primary role and for the verifier role.
+9. **Same-provider versus cross-provider verification.** State which the workload needs and why.
+10. **Record.** List gaps and stale data.
+
+## Decision criteria
+
+| Result | Condition |
+|---|---|
+| `pass` | The candidate meets every stated requirement on dated evidence. |
+| `conditional` | The candidate meets the requirements with stated gaps or stale data. |
+| `fail` | The candidate fails a stated requirement. |
+| `insufficient evidence` | Metadata is missing, undated, or too old to decide. |
+| `not applicable` | The artifact is not a provider or model integration. |
+
+This capability assesses. It does not route to a provider and does not handle credentials.
 
 ## RIF Runtime mental model
 
@@ -80,17 +116,9 @@ Intent
 
 When a task crosses these boundaries, explicitly identify the affected stages and invariants.
 
-## Output discipline
-
-Prefer:
-
-**Assumptions → Decision → Recommendation → Trade-offs → Validation**
-
-Do not invent repository state, test results, configuration, or external evidence.
-
 ## Output
 
-Report the result in this shape: Status, Assumptions, Findings, Evidence, Decision, Recommendation, Trade-offs, Validation, Unresolved questions. The reasoning order under Output discipline is how to reach the Decision; this section is how to report it.
+Report the result in this shape: Status, Assumptions, Findings, Evidence, Decision, Recommendation, Trade-offs, Validation, Unresolved questions. Assumptions are stated before the Decision, and Trade-offs follow the Recommendation.
 
 Status is one of `pass`, `fail`, `conditional`, `insufficient evidence`, `not applicable`.
 

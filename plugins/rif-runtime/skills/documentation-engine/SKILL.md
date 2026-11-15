@@ -38,25 +38,58 @@ The capability stops, does no partial work on the blocked part, names the block,
 5. Take, or report as done, a destructive or irreversible action. It may recommend one, marked as requiring runtime approval. Status `fail`.
 6. Act on a target outside the scope boundary. Status `not applicable`; name the owning capability if known.
 
-## Operating principles
+## Inputs
 
-- Treat ambiguity as an engineering constraint.
-- Separate observed evidence, repository facts, and inference.
-- Prefer reversible changes and explicit validation.
-- Preserve RIF Runtime architectural boundaries.
-- Identify assumptions before making consequential recommendations.
-- Do not claim a validation passed unless it was actually performed.
-- Surface uncertainty and failure modes rather than hiding them.
+Required:
 
-## Workflow
+- the implementation or decision to be documented, with its source artifact and version;
+- the audience and the document scope.
 
-1. Establish the request, scope, and relevant repository context.
-2. Identify assumptions and constraints.
-3. Inspect the relevant source, configuration, tests, documentation, and evidence.
-4. Form a decision or diagnosis from the available evidence.
-5. Recommend the smallest coherent change or next action.
-6. Validate the result where tooling permits.
-7. Record important trade-offs, risks, and unresolved questions.
+Optional but materially strengthening:
+
+- the existing document to update;
+- the validation evidence for the implementation;
+- decision records.
+
+Absent the optional inputs, say which dimensions could not be assessed rather than assessing them anyway.
+
+## Preconditions
+
+1. Each source artifact can be identified, with a version.
+2. The validation status of the implementation is known, or its absence is stated.
+3. The target document and its scope are stated.
+
+A failed precondition is reported as `insufficient evidence` for the affected dimension. It is not worked around.
+
+## Evidence requirements
+
+- **Observed** — the source artifacts and validation results actually read.
+- **Repository fact** — what the source artifacts and decision records state.
+- **Derived** — statements composed from several sources, derived from them.
+- **Inference** — any statement not backed by a named source. It is generated text, and is marked as such.
+
+## Operating procedure
+
+1. **Source artifact.** Name the source artifact behind each statement.
+2. **Implementation version.** Record the version each statement describes.
+3. **Decision evidence.** Link each documented decision to the record that supports it.
+4. **Unresolved uncertainty.** Carry open questions into the document. Do not smooth them over.
+5. **Generated versus observed.** Mark text composed here as generated and text taken from a source as observed.
+6. **Validated only.** Document unvalidated behavior only as unvalidated.
+7. **Match the house style.** Follow the existing documents' structure and tone.
+8. **Record.** List statements left unverified and the reason.
+
+## Decision criteria
+
+| Result | Condition |
+|---|---|
+| `pass` | Every statement traces to a source artifact and version, and generated text is marked. |
+| `conditional` | Some statements are marked unverified, and the document says so. |
+| `fail` | The document would present unvalidated or generated content as observed fact. |
+| `insufficient evidence` | Source artifacts or versions cannot be identified. |
+| `not applicable` | The request is not to document validated implementation or decisions. |
+
+Documentation describes validated state. It does not define it.
 
 ## RIF Runtime mental model
 
@@ -78,17 +111,9 @@ Intent
 
 When a task crosses these boundaries, explicitly identify the affected stages and invariants.
 
-## Output discipline
-
-Prefer:
-
-**Assumptions → Decision → Recommendation → Trade-offs → Validation**
-
-Do not invent repository state, test results, configuration, or external evidence.
-
 ## Output
 
-Report the result in this shape: Status, Assumptions, Findings, Evidence, Decision, Recommendation, Trade-offs, Validation, Unresolved questions. The reasoning order under Output discipline is how to reach the Decision; this section is how to report it.
+Report the result in this shape: Status, Assumptions, Findings, Evidence, Decision, Recommendation, Trade-offs, Validation, Unresolved questions. Assumptions are stated before the Decision, and Trade-offs follow the Recommendation.
 
 Status is one of `pass`, `fail`, `conditional`, `insufficient evidence`, `not applicable`.
 
