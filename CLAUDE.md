@@ -314,12 +314,14 @@ trigger:
 |---|---|---|
 | Pull request touching `web/**` or the workflow file | Yes | No |
 | Push to `master` touching those paths | Yes | Yes |
-| Manual `workflow_dispatch`, from **any** branch | Yes | **Yes** — the `deploy` job gates on "not a pull request", not on the branch |
+| Manual `workflow_dispatch`, from `master` | Yes | Yes |
+| Manual `workflow_dispatch`, from any other branch | Yes | No — artifact upload and deployment are skipped |
 
-So a manual dispatch from a feature branch publishes that branch's `web/`. Whether
-the `github-pages` environment restricts deployment branches is a GitHub setting
-this repository does not define; check Settings → Environments rather than
-assuming it does.
+Both Pages artifact upload and the `deploy` job require a non-pull-request
+event on `refs/heads/master`. A manual dispatch from a feature branch builds
+that branch's `web/` but does not upload a Pages artifact or deploy it. The
+`github-pages` environment may impose additional restrictions; those are GitHub
+settings this repository does not define, so do not infer them from the workflow.
 
 None of the `scripts/` checks touch `web/`, and the Pages build does not touch
 the catalog. If you change `web/`, build it yourself; `validate.py` passing says

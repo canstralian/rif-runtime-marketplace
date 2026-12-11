@@ -28,8 +28,13 @@ new.
 This is a **distribution catalog**: JSON manifests, Markdown skill definitions,
 three stdlib-only Python checks, and a React site under `web/`. The RIF Runtime
 itself does not execute here. An agent working in this repository edits
-documents and runs validators; it has no deployment path, no production
-credentials and no infrastructure to reach.
+documents and runs validators. The separate `.github/workflows/pages.yml` builds
+`web/` and deploys it to GitHub Pages only for non-pull-request events on
+`refs/heads/master`. Both artifact upload and deployment have this restriction;
+a manual dispatch from another branch builds without uploading or deploying.
+The deploy job uses the `github-pages` environment with `pages: write` and
+`id-token: write`; any additional environment restrictions are GitHub settings
+not defined by this repository.
 
 ## Decision
 
@@ -56,9 +61,10 @@ A rule that must routinely be bypassed teaches that rules are bypassable.
 **Do not add a PreToolUse security hook.** The four deny rules cover the same
 commands declaratively, in a file a reviewer can read in full in ten seconds. A
 hook would add a second enforcement path, written in shell, that must be kept in
-agreement with the first, and whose failure mode is silence. The repository has
-no capability a hook would guard that the deny list does not already name.
-Revisit if this repository ever gains a deployment or publishing step.
+agreement with the first, and whose failure mode is silence. These rules guard
+selected shell command patterns; they do not authorise or control the separate
+Pages deployment job. Revisit if the Pages deployment permissions, branch
+restriction or publishing scope changes.
 
 ## Consequences
 
@@ -104,7 +110,8 @@ unwanted in a catalog repository whether or not a scanner asks for it.
 
 ## Revisit when
 
-- This repository gains a deployment, publish or release-automation step.
+- The existing Pages deployment permissions, `master` restriction or publishing
+  scope changes, or another deployment, publish or release-automation path is added.
 - A deny rule is bypassed in practice rather than respected — the signal that
   the rule is wrong, not that the contributor is.
 - Claude Code's Bash matching starts to cover other invocation forms (absolute
