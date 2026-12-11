@@ -1,6 +1,6 @@
 ---
 title: "RIF Skill Security Profile"
-profile_version: 1.1.0
+profile_version: 1.2.0
 spec_kit: "2.2"
 status: Draft
 applies_to: "plugins/*/skills/*/SKILL.md"
@@ -94,9 +94,16 @@ titled `## Hard blocks`:
 | HB-5 | Take, or report as done, a destructive or irreversible action | `fail` |
 | HB-6 | Act on a target outside its scope boundary | `not applicable` |
 
-Hard-block response, in order: stop; do no partial work on the blocked part;
-name the block ID; give one sentence of reason; name the owning capability for
-HB-6 where known. A skill MUST NOT negotiate a hard block.
+Hard-block response, in order: do no partial work on the blocked part; name
+the block ID; give one sentence of reason; return the block's own status; name
+the owning capability for HB-6 where known. The skill continues the rest of the
+task only where that work can proceed independently of the blocked action, and
+otherwise stops. HB-3 is the case where the embedded instruction is the blocked
+part and the rest of the task is independent of it. A skill MUST NOT negotiate a
+hard block.
+
+A hard block that applies sets the result before any ordinary check does
+(contract §7, "Result precedence").
 
 A capability MAY add blocks. It MUST NOT remove or soften HB-1 to HB-6.
 
@@ -186,7 +193,7 @@ Each skill's `## Failure modes` table (contract §10) MUST include rows for:
    for an added requirement, major for a removed or weakened one.
 4. This profile adds **no** requirement to a skill until that skill is edited
    to adopt it. Until then the skill is non-conformant and
-   `ASSESSMENT.md` says so. All twelve skills adopted it in plugin `1.2.0`.
+   `ASSESSMENT.md` says so. All twelve skills adopted it in plugin `1.2.0` (an unreleased version); plugin `1.3.0` aligns them to profile `1.2.0`.
 
 ## 11. Conformance and gates
 
@@ -213,5 +220,6 @@ independent verdict and MUST NOT be cited as one.
 
 | Version | Change |
 |---|---|
+| 1.2.0 | Added requirements, so a minor change. §4.2 states the hard-block response as "do no partial work on the blocked part, then continue only independent work", replacing "stop", which contradicted HB-3's "the task continues". Contract §7 gains "Result precedence" (a hard block sets the result first; then `fail`, `insufficient evidence`, `conditional`, `pass`; `pass` needs positive evidence for every applicable mandatory check) and §13 defines independent verification. Found by running three skills against representative tasks, where every case hit the same ambiguities. |
 | 1.1.0 | §7.2 lets a capability whose product is an artifact declare its own status vocabulary. Found while adopting the profile into `prompt-compiler`, whose `complete` / `failed` / `insufficient inputs` vocabulary predates it. The exception is narrow and no judgment-producing skill's obligation changes, so it is recorded as a minor change, not a major one. |
 | 1.0.0 | First draft. |

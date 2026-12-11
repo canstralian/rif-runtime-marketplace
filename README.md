@@ -42,6 +42,7 @@ The repository follows Anthropic's marketplace structure:
 │   ├── validate.py
 │   ├── validate_prompt_ir.py
 │   └── test_validator.py
+├── CHANGELOG.md
 ├── LICENSE
 └── README.md
 ```
@@ -109,7 +110,7 @@ Machine-readable schemas live in [`schemas/`](schemas), conformant examples in
 
 ## Versioning
 
-The marketplace uses `1.0.1`; the `rif-runtime` plugin uses `1.2.0`.
+The marketplace uses `1.0.1`; the `rif-runtime` plugin uses `1.3.0`. [`CHANGELOG.md`](CHANGELOG.md) records the changes, the pinned baseline, and the rollback note.
 
 Bump the plugin version whenever its distributable behavior changes. `scripts/validate.py`
 enforces that `plugin.json` and the marketplace entry agree.

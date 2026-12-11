@@ -4,6 +4,7 @@
 - **Date:** 2026-11-13
 - **Supersedes:** none
 - **Superseded by:** none
+- **Amended:** 2026-12-04, in place: the Pages publishing path is recorded in Context and the "no deployment path" statement is removed. The 2026-11-13 text said the repository had no deployment path.
 
 ## Context
 

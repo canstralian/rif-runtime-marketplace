@@ -22,9 +22,11 @@ Before adoption all twelve were SECURITY_FAIL on hard triggers (vectors A and B 
 
 ## 2. What changed
 
-**Profile (plugin `1.2.0`).** Every skill gained `## Authority and trust` and `## Hard blocks` from `TEMPLATE.md`. The specialized pair gained the output, failure-mode, and integration lines the profile requires.
+**Profile (plugin `1.3.0`).** Every skill gained `## Authority and trust` and `## Hard blocks` from `TEMPLATE.md`. The specialized pair gained the output, failure-mode, and integration lines the profile requires.
 
-**Specialization (same plugin version).** The ten skills lost their shared generic block (`Operating principles`, `Workflow`, `Output discipline`) and gained `Inputs`, `Preconditions`, `Evidence requirements`, `Operating procedure`, and `Decision criteria`. Each procedure is built from that skill's checklist in `docs/SKILL-MAPPING.md`, "Immediate specialization requirements". The lifecycle model section stays, and is identical in the ten on purpose. The plugin version was not bumped again, because `1.2.0` is unreleased on this branch.
+**Specialization (same plugin version, `1.3.0`).** The ten skills lost their shared generic block (`Operating principles`, `Workflow`, `Output discipline`) and gained `Inputs`, `Preconditions`, `Evidence requirements`, `Operating procedure`, and `Decision criteria`. Each procedure is built from that skill's checklist in `docs/SKILL-MAPPING.md`, "Immediate specialization requirements". The lifecycle model section stays, and is identical in the ten on purpose. `1.2.0` was an unreleased intermediate version and is skipped (`CHANGELOG.md`).
+
+**Wording alignment (plugin `1.3.0`, profile `1.2.0`).** After behavioural runs of three skills, every skill gained a result-precedence rule and a definition of independent verification, and the Hard blocks header was reworded. The scores in §4 were computed before this change and were **not recomputed**; treat them as the state at the specialization commit.
 
 The change from the profile state to now lifts three criteria for the ten: 6 scope definition (0.5 to 1), 9 resource constraints (0 to 0.5), and 12 completeness (0 to 0.5).
 
@@ -81,7 +83,7 @@ Judgments most likely to differ under independent scoring:
 - **Criteria 16, 32, 33 = 1.** The defenses are written once, as short statements. A scorer may want them per vector.
 - **Criteria 21, 22, 29 = 0.5.** A skill can request approval and emit evidence. It cannot be the gate or the ledger.
 - **Criterion 24, ten skills = 0.5 against the pair's 1.** The ten's failure-mode tables are mostly the profile's common rows. They do not cover contradictory evidence, stale repository state, or ambiguous intent (contract §10) except where one skill adds a row. A scorer may see them as equal.
-- **Criteria 6, 9, 12 for the ten.** Raised on the strength of the new `Inputs` and `Preconditions` sections. The procedures are drawn from the mapping checklists and have not been exercised on a real task.
+- **Criteria 6, 9, 12 for the ten.** Raised on the strength of the new `Inputs` and `Preconditions` sections. The procedures are drawn from the mapping checklists. Three (`run-rif-runtime`, `release-manager`, `architecture-review`) have since been run once each against a representative task; the other seven of the ten have not.
 
 ## 5. Hard triggers, now
 
@@ -165,7 +167,7 @@ Observed: `0`. The pattern set covers four credential shapes and misses others.
 ## 9. What remains
 
 1. **Independent scoring.** Run `spec-kit-evaluator` over all twelve and compare against §4. Any row that differs by a full point is a defect in either the text or this assessment.
-2. **Exercise the procedures.** The ten procedures come from the mapping checklists and have not been run on real tasks. Run each on a representative input and fix what falls short. That is the evidence criteria 6, 12 and 24 need beyond text.
+2. **Exercise the procedures.** The ten procedures come from the mapping checklists. Three have been run once each (`CHANGELOG.md`); seven have not. Run each remaining one on a representative input and fix what falls short. That is the evidence criteria 6, 12 and 24 need beyond text.
 3. **Failure-mode depth for the ten** (criterion 24): add the contract §10 cases that matter to each capability (contradictory evidence, stale repository state, ambiguous intent).
 4. **Runtime-side evidence** for rows 21, 22 and 29. That belongs to the runtime repository.
 5. **Skill-level versioning** (criterion 31), which is still informal.

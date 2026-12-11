@@ -50,7 +50,8 @@ A skill file does not use the second set as an output status.
 
 ## State of adoption
 
-All twelve skills adopted the profile in plugin `1.2.0`. Adoption edited every
+All twelve skills adopted the profile and were specialized in plugin `1.3.0`
+(`1.2.0` was an unreleased intermediate version). Adoption edited every
 `SKILL.md`, which is a material change under contract §14, so both
 plugin-version fields moved together. The ten skills other than `prompt-audit`
 and `prompt-compiler` were also specialized in the same release: each now has
@@ -59,8 +60,8 @@ and `prompt-compiler` were also specialized in the same release: each now has
 
 On the assessment's reading no hard trigger fires any longer, but all twelve
 still fail the security gate, narrowly and for runtime-owned reasons (see
-`ASSESSMENT.md` §6). That is a self-assessment, and the new procedures have not
-been run on real tasks.
+`ASSESSMENT.md` §6). That is a self-assessment. Three of the new procedures have
+been run once each against a representative task; nine have not.
 
 ## What this kit does not do
 

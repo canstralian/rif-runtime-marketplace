@@ -31,7 +31,7 @@ maintainer settled on `canstralian/mandare` and the manifest `homepage` and
 `repository` fields now say so. If you find the old name anywhere, report it
 rather than assuming either name is right.
 
-The Python code is three stdlib-only scripts in `scripts/`, none marked
+The Python code is four stdlib-only scripts in `scripts/`, none marked
 executable — run them as `python3 scripts/<name>.py`:
 
 | Script | Purpose |
@@ -39,6 +39,7 @@ executable — run them as `python3 scripts/<name>.py`:
 | `validate.py` | Marketplace, plugin, and skill structure |
 | `validate_prompt_ir.py` | PromptIR / PromptBuild conformance over `examples/` |
 | `test_validator.py` | Self-test for the conformance checker |
+| `test_session_start.py` | Fixture tests for `.claude/hooks/session-start.sh` (needs Python 3.11+ and Bash) |
 
 ## Constraints
 
@@ -50,7 +51,7 @@ These five rules change what you do. The rest of this file is reference.
 | Never give a skill a runtime responsibility | Contract §11 — [The Skill Contract](#the-skill-contract) |
 | Never report a check as passing unless it ran | Contract §5 evidence discipline |
 | Move both plugin-version fields together | `validate.py` enforces it — [Versioning](#versioning) |
-| Run all three `scripts/` checks before pushing | `validate.yml` runs exactly these — [Validation](#validation) |
+| Run the `scripts/` checks before pushing | `validate.yml` runs them, plus a workflow lint — [Validation](#validation) |
 
 ## Layout
 
@@ -74,16 +75,18 @@ These five rules change what you do. The rest of this file is reference.
 ├── scripts/
 │   ├── validate.py               # Marketplace, plugin, and skill structure
 │   ├── validate_prompt_ir.py     # PromptIR / PromptBuild conformance
-│   └── test_validator.py         # Self-test for the conformance checker
+│   ├── test_validator.py         # Self-test for the conformance checker
+│   └── test_session_start.py     # SessionStart hook behaviour, in isolated fixtures
 ├── examples/                     # PromptIR documents the conformance check reads
 ├── tests/                        # Conformant and non-conformant fixtures
 ├── schemas/                      # JSON Schemas for PromptIR and PromptBuild
 ├── web/                          # forge-exchange-web: React + Vite site (has its own build)
 ├── .github/
 │   └── workflows/
-│       ├── validate.yml          # CI: the three scripts above
+│       ├── validate.yml          # CI: the checks in scripts/, plus actionlint
 │       └── pages.yml             # CI: builds web/ and deploys to GitHub Pages
 ├── .claude/                      # Agent config: hooks, permissions, ECC bundle
+├── CHANGELOG.md                  # Plugin and marketplace changes, the pinned baseline, rollback
 ├── LICENSE                       # MIT
 └── README.md
 ```
@@ -137,7 +140,7 @@ plus the two security sections from `docs/spec-kit/PROFILE.md`: `## Purpose`,
 `## Preconditions`, `## Evidence requirements`, `## Operating procedure`,
 `## Decision criteria`, `## Output`, `## Validation`, `## Failure modes`,
 `## Concurrency`, and `## RIF integration`. The ten skills other than
-`prompt-audit` and `prompt-compiler` were specialized in plugin `1.2.0`: their
+`prompt-audit` and `prompt-compiler` were specialized in plugin `1.3.0`: their
 generic `Operating principles` / `Workflow` / `Output discipline` block is gone,
 and each `## Operating procedure` is built from that skill's checklist in
 `docs/SKILL-MAPPING.md`, "Immediate specialization requirements". Two things
@@ -147,8 +150,10 @@ repeat across skills on purpose:
   hard blocks), so conformance can be read by eye;
 - the `## RIF Runtime mental model` lifecycle block, identical in the ten.
 
-Everything else is capability-specific. The procedures have not yet been run on
-real tasks (`docs/spec-kit/ASSESSMENT.md` §9).
+Everything else is capability-specific. Only three procedures (`run-rif-runtime`,
+`release-manager`, `architecture-review`) have been run, once each, against a
+representative task by subagents of the same model family (`CHANGELOG.md`;
+`docs/spec-kit/ASSESSMENT.md` §9). The other nine have not.
 
 - **Do not** factor shared text into an include or a common file. Each skill
   stays self-contained and diverges as its capability does.
@@ -193,7 +198,7 @@ of the contract: authority tiers, six hard blocks, and a defense for each of
 injection vectors A to I. `TEMPLATE.md` is the contract skeleton plus the two
 sections that profile adds (`## Authority and trust`, `## Hard blocks`).
 `ASSESSMENT.md` scores the twelve skills strictly. All twelve have adopted the
-profile and were then specialized (plugin `1.2.0`). On the assessment's reading
+profile and were then specialized (plugin `1.3.0`). On the assessment's reading
 no hard trigger fires, but all still fail the security gate, narrowly and on
 runtime-owned criteria.
 Three things to remember:
@@ -289,19 +294,21 @@ which has its own `package.json` and npm dependencies.
 
 ## Validation
 
-`.github/workflows/validate.yml` runs these three scripts from the repository
-root on every push and pull request. Run them yourself before pushing:
+`.github/workflows/validate.yml` runs these scripts from the repository root on
+every push and pull request, and on manual dispatch, plus an `actionlint` job over
+the workflows. Run them yourself before pushing:
 
 ```bash
 python3 -E scripts/validate.py                     # prints "Marketplace structure: OK (12 skills)"
 python3 scripts/validate_prompt_ir.py --strict examples/
 python3 scripts/test_validator.py
+python3 -E -B scripts/test_session_start.py       # SessionStart hook, in isolated fixtures
 ```
 
-CI invokes `validate.py` without `-E`; the flag is here because a local shell
-can carry an inherited `PYTHONOPTIMIZE`, which fakes a pass — see below. The
-other two scripts contain no `assert` statements, so the flag changes nothing
-for them.
+CI runs all of these with `-E`: a shell can carry an inherited `PYTHONOPTIMIZE`,
+which fakes a pass of `validate.py` — see below. The conformance scripts contain
+no `assert` statements, so the flag changes nothing for them, and the commands
+above omit it there.
 
 `claude plugin validate .` additionally runs the full Claude Code marketplace
 validation, which CI does not.
@@ -404,7 +411,7 @@ version desync prints `Marketplace structure: OK (12 skills)` and exits 0, while
 
 ## Versioning
 
-The plugin sits at `1.2.0` and the marketplace at `1.0.1`. They are **two
+The plugin sits at `1.3.0` and the marketplace at `1.0.1`. They are **two
 distinct version identities** spread over three fields, not three copies of one
 number — and the current values show it.
 
@@ -425,9 +432,14 @@ so a desync breaks CI rather than shipping silently.
 
 Bump it when the catalog itself changes: a plugin added or removed, marketplace
 metadata reworked. Adding a skill to an existing plugin does not by itself
-require a marketplace bump — which is why the plugin has moved to `1.2.0` while
+require a marketplace bump — which is why the plugin has moved to `1.3.0` while
 the marketplace stays at `1.0.1`, which moved only because its `homepage` and
 `repository` metadata changed. Nothing validates this field.
+
+`CHANGELOG.md` records each plugin or marketplace change, names the pinned
+baseline by commit (no tag exists), and carries the rollback note. Update it in
+the same commit as a version bump. `1.2.0` was an unreleased intermediate
+version on a branch and was skipped; do not reuse it.
 
 Owner and repo metadata are likewise duplicated across both manifests
 (`canstralian`, `https://github.com/canstralian/mandare`, MIT). Change them
