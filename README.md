@@ -28,7 +28,8 @@ The repository follows Anthropic's marketplace structure:
 ├── docs/
 │   ├── PROMPT-IR.md
 │   ├── SKILL-CONTRACT.md
-│   └── SKILL-MAPPING.md
+│   ├── SKILL-MAPPING.md
+│   └── spec-kit/
 ├── schemas/
 │   ├── prompt-ir.schema.json
 │   └── prompt-build.schema.json
@@ -41,6 +42,7 @@ The repository follows Anthropic's marketplace structure:
 │   ├── validate.py
 │   ├── validate_prompt_ir.py
 │   └── test_validator.py
+├── CHANGELOG.md
 ├── LICENSE
 └── README.md
 ```
@@ -94,6 +96,7 @@ The repository carries the contracts the plugin's skills are bound to:
 |---|---|
 | [`docs/SKILL-CONTRACT.md`](docs/SKILL-CONTRACT.md) | The boundary between a marketplace skill and the RIF Runtime. |
 | [`docs/SKILL-MAPPING.md`](docs/SKILL-MAPPING.md) | Which capability each skill owns, and what it must not own. |
+| [`docs/spec-kit/`](docs/spec-kit/README.md) | A security profile for skill specifications, a template that meets it, and a self-assessment of the current skills. |
 | [`docs/PROMPT-IR.md`](docs/PROMPT-IR.md) | PromptIR: the layered, provenance-carrying IR the runtime compiles before invoking a model, and the `PromptBuild` audit artifact. |
 
 PromptIR treats a prompt as a compilation target rather than a string: instruction
@@ -107,7 +110,7 @@ Machine-readable schemas live in [`schemas/`](schemas), conformant examples in
 
 ## Versioning
 
-The marketplace uses `1.0.0`; the `rif-runtime` plugin uses `1.1.0`.
+The marketplace uses `1.0.1`; the `rif-runtime` plugin uses `1.3.0`. [`CHANGELOG.md`](CHANGELOG.md) records the changes, the pinned baseline, and the rollback note.
 
 Bump the plugin version whenever its distributable behavior changes. `scripts/validate.py`
 enforces that `plugin.json` and the marketplace entry agree.
