@@ -39,7 +39,9 @@ Marketplace `1.0.1` (catalog metadata): `homepage` and `repository` now name
 `canstralian/mandare`, the runtime repository, in the catalog and in the plugin
 manifest.
 
-Not distributed (repository documentation and tooling): `CLAUDE.md`, the spec
+Not distributed (repository documentation and tooling): `CLAUDE.md` (reduced to
+commands, precedence, done criteria and human gates, with its reference sections
+moved verbatim to `docs/agents/REFERENCE.md`), the spec
 kit under `docs/spec-kit/`, `docs/adr/0001-agent-permission-policy.md`, contract
 §1 (identity table), §7, §10, and §13 changes, and the remote-session
 SessionStart hook with its permission rules and fixture tests in `.claude/` and
