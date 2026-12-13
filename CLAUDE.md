@@ -78,7 +78,8 @@ conflict instead of resolving it silently. Skills add procedure, never authority
   prints the expected skill count.
 - Checks `validate.py` does not make are verified by hand: skill body structure,
   frontmatter that parses as YAML, the `docs/SKILL-MAPPING.md` entry, and README consistency.
-- Any version bump touches both plugin fields and `CHANGELOG.md`.
+- A plugin version bump touches both plugin fields; any version bump, plugin or marketplace,
+  touches `CHANGELOG.md`.
 - Commits follow Conventional Commits (`docs:`, `feat:`).
 
 ## Human gates
