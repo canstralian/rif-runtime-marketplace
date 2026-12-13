@@ -133,5 +133,5 @@ The template parses as a skill. It was copied into a scratch copy of the
 repository as `plugins/rif-runtime/skills/example-skill/SKILL.md` and
 `python3 -E scripts/validate.py` was run there. That check covers frontmatter
 and name/directory agreement only; `validate.py` does not read skill bodies
-(`CLAUDE.md`, "What it still does not check"). Whether a skill that adopts the
+(`docs/agents/REFERENCE.md`, "What it still does not check"). Whether a skill that adopts the
 template scores well is a separate question answered by independent scoring.
