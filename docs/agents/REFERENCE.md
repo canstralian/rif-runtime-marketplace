@@ -1,9 +1,9 @@
 # Agent reference: rif-runtime-marketplace
 
-Moved verbatim from the root `CLAUDE.md` so that file stays short. The root file holds the
-commands, precedence, done criteria and human gates; this file holds the reference behind them.
-Section headings are unchanged, so older citations such as "`CLAUDE.md`, Versioning" resolve
-here.
+Moved verbatim from the root agent instructions so that file stays short. The root `AGENTS.md`
+(imported by `CLAUDE.md`) holds the commands, precedence, done criteria and human gates; this
+file holds the reference behind them. Section headings are unchanged, so older citations such
+as "`CLAUDE.md`, Versioning" resolve here.
 
 ## Layout
 
