@@ -67,11 +67,12 @@ update.
 
 ## Rollback
 
-To return to the baseline, revert the merge commit of the pull request that
-carries this release. A client that already holds `1.3.0` will not treat a
-lower version number as an update. If any installs exist, ship the baseline's
-content under a new, higher plugin version (for example `1.3.1`) in both
-version fields, rather than re-publishing `1.1.0`. The runtime-owned parts of a
-rollback (anything the runtime persisted from a run of these skills) are outside
-this repository. This note assumes the pull request is merged with a merge
-commit, not squashed.
+To return to the baseline, revert the single squashed commit that carries this
+release, `ddb4211` (pull request #5 was squash-merged, so there is no merge
+commit to revert). A client that already holds `1.3.0` will not treat a lower
+version number as an update. If any installs exist, ship the baseline's content
+under a new, higher plugin version (for example `1.3.1`) in both version fields,
+rather than re-publishing `1.1.0`. Later commits on `master` (for example pull
+request #9) are separate and are not undone by reverting `ddb4211`. The
+runtime-owned parts of a rollback (anything the runtime persisted from a run of
+these skills) are outside this repository.
