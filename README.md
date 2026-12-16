@@ -12,6 +12,7 @@ The repository follows Anthropic's marketplace structure:
 │   └── rif-runtime/
 │       ├── .claude-plugin/
 │       │   └── plugin.json
+│       ├── README.md
 │       └── skills/
 │           ├── architecture-review/
 │           ├── constitution-guardian/

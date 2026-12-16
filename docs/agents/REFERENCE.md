@@ -16,6 +16,7 @@ as "`CLAUDE.md`, Versioning" resolve here.
 │       ├── .claude-plugin/
 │       │   ├── plugin.json       # Plugin manifest
 │       │   └── icon.png          # Plugin icon
+│       ├── README.md             # Standalone plugin docs (install, skill list)
 │       └── skills/
 │           └── <skill-name>/
 │               └── SKILL.md      # One directory per skill
