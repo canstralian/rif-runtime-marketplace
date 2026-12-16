@@ -18,5 +18,16 @@
         ]
       }
     ]
+  },
+  "enabledPlugins": {
+    "rif-runtime@rif-runtime-marketplace": true
+  },
+  "extraKnownMarketplaces": {
+    "rif-runtime-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "canstralian/rif-runtime-marketplace"
+      }
+    }
   }
 }
